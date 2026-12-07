@@ -1,62 +1,83 @@
 // @ts-check
 
-import js from "@eslint/js";
-import disableAnythingHandledByPrettier from "eslint-config-prettier/flat";
-import react from "eslint-plugin-react";
+import path from "node:path";
+
+import eslint from "@eslint/js";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
-import globals from "globals";
+import { defineConfig, includeIgnoreFile } from "eslint/config";
 import tseslint from "typescript-eslint";
 
-export default tseslint.config(
-  { ignores: ["dist"] },
+// Copied from https://github.com/SyntaxColoring/web-config.
+const base = defineConfig(
+  includeIgnoreFile(path.join(import.meta.dirname, ".gitignore")),
+  eslint.configs.recommended,
+  tseslint.configs.strictTypeChecked,
   {
-    extends: [
-      js.configs.recommended,
-      ...tseslint.configs.recommendedTypeChecked,
-      react.configs.flat.recommended,
-      react.configs.flat["jsx-runtime"],
-      disableAnythingHandledByPrettier,
-    ],
-    files: ["**/*.{ts,tsx}"],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
-      // parserOptions per eslint docs, needed for tseslint.configs.[...]TypeChecked.
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
+    linterOptions: {
+      reportUnusedDisableDirectives: "error",
     },
-    plugins: {
-      react: react,
-      "react-hooks": reactHooks,
-      "react-refresh": reactRefresh,
+    languageOptions: {
+      parserOptions: {
+        // For typescript-eslint typed linting.
+        projectService: true,
+      },
     },
     rules: {
-      ...reactHooks.configs.recommended.rules,
-      "react/no-unescaped-entities": "off",
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
+      "@typescript-eslint/restrict-template-expressions": [
+        "error",
+        {
+          // Same as the defaults with tseslint.configs.strictTypeChecked, except allowNumber.
+          allowNumber: true,
+          allowAny: false,
+          allowBoolean: false,
+          allowNever: false,
+          allowNullish: false,
+          allowRegExp: false,
+        },
+      ],
+      "@typescript-eslint/no-unnecessary-condition": [
+        "error",
+        {
+          // Override the default of "never", which would disallow `while(true)`.
+          allowConstantLoopConditions: "only-allowed-literals",
+        },
       ],
       "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_" },
+        "error",
+        {
+          args: "all", // By default, would only flag trailing unused args.
+          argsIgnorePattern: "^_", // No ignore pattern by default.
+          ignoreRestSiblings: true, // By default, would disallow `const { ignore, ...takeRest } = x`.
+        },
       ],
+      "@typescript-eslint/require-array-sort-compare": "error", // Off by default.
+      "@typescript-eslint/no-non-null-assertion": "off", // Error by default.
       "@typescript-eslint/consistent-type-imports": [
-        "warn", // Disabled by default.
+        "error", // Off by default.
         { fixStyle: "inline-type-imports" },
       ],
-      "@typescript-eslint/consistent-type-exports": [
-        "warn", // Disabled by default.
-        { fixMixedExportsWithInlineTypeSpecifier: true },
-      ],
-    },
-    settings: {
-      react: {
-        version: "detect",
-      },
+      "@typescript-eslint/no-import-type-side-effects": "error", // Off by default.
     },
   },
+  {
+    // For now, lint top-level files without any type-aware rules.
+    // These are probably config files, which tend to be poorly covered by the project's TypeScript config,
+    // causing errors like "not found by the project service" when a type-aware rule tries to run on them.
+    files: ["*.{js,mjs,cjs,ts,mts,cts}"],
+    extends: [tseslint.configs.disableTypeChecked],
+  },
+);
+
+// Copied from https://github.com/SyntaxColoring/web-config.
+const reactBase = defineConfig(
+  reactHooks.configs.flat["recommended-latest"],
+  reactRefresh.configs.vite,
+);
+
+export default defineConfig(
+  base,
+  reactBase,
+
+  // Project-specific changes go below.
 );
