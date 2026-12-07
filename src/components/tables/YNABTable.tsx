@@ -1,10 +1,10 @@
-import { type ColDef, type GetRowIdFunc } from "ag-grid-community";
+import type { ColDef, GetRowIdFunc } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import type currency from "currency.js";
 import { useMemo } from "react";
 import type React from "react";
 
-import { type YNABTransaction } from "../../importProcessing";
+import type { YNABTransaction } from "../../importProcessing";
 import { AmountCellRenderer } from "./AmountCellRenderer";
 import styles from "./centerCellContents.module.css";
 import { compareAmounts } from "./compareAmounts";
@@ -102,7 +102,7 @@ function getColDefs({
     colId: "index",
     headerName: "#",
     valueGetter: (params) =>
-      params.data?.index != null ? params.data?.index + 1 : undefined,
+      params.data?.index != null ? params.data.index + 1 : undefined,
     type: "numericColumn",
     headerComponentParams: {
       rightAlign: true,

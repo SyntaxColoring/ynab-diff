@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, JSX } from "react";
 
 /** `<a>` with custom styling. */
 export function A(props: Omit<ComponentProps<"a">, "className">): JSX.Element {

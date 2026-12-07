@@ -1,6 +1,7 @@
-import { type CustomCellRendererProps } from "ag-grid-react";
+import type { CustomCellRendererProps } from "ag-grid-react";
+import type { JSX } from "react";
 
-import { type YNABTransaction } from "../../importProcessing";
+import type { YNABTransaction } from "../../importProcessing";
 import { StatusIcon } from "../icons/StatusIcon";
 
 export function StatusIconCellRenderer(

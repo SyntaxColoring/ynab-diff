@@ -1,11 +1,11 @@
-import { type ColDef, type GetRowIdFunc } from "ag-grid-community";
+import type { ColDef, GetRowIdFunc } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import { useMemo } from "react";
 
-import {
-  type BankColumnType,
-  type BankTransaction,
-  type BankValue,
+import type {
+  BankColumnType,
+  BankTransaction,
+  BankValue,
 } from "../../importProcessing";
 import { BankValueCellRenderer } from "./AmountCellRenderer";
 import styles from "./centerCellContents.module.css";
@@ -132,7 +132,7 @@ function getColDefs(
     colId: "index",
     headerName: "#",
     valueGetter: (params) =>
-      params.data?.index != null ? params.data?.index + 1 : undefined,
+      params.data?.index != null ? params.data.index + 1 : undefined,
     type: "numericColumn",
     headerComponentParams: {
       rightAlign: true,
@@ -184,7 +184,7 @@ function getColDefs(
         },
         rightAlign: bankColumnIsAmount(columnSpec.type),
       } satisfies CustomHeaderProps,
-      valueGetter: (params) => params.data?.transaction?.values[index],
+      valueGetter: (params) => params.data?.transaction.values[index],
       comparator,
       cellRenderer: BankValueCellRenderer,
     }),
