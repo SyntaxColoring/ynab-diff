@@ -1,5 +1,11 @@
-import { type CustomCellRendererProps } from "ag-grid-react";
-import { useCallback, useEffect, useRef, type ComponentProps } from "react";
+import type { CustomCellRendererProps } from "ag-grid-react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type JSX,
+} from "react";
 
 import { ComparedIcon } from "../icons/ComparedIcon";
 import type { TData as BankTData } from "./BankTable";

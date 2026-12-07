@@ -1,8 +1,9 @@
-import { type CustomCellRendererProps } from "ag-grid-react";
+import type { CustomCellRendererProps } from "ag-grid-react";
 import type currency from "currency.js";
+import type { JSX } from "react";
 
 import { Amount } from "../../currencyFormatting";
-import { type BankValue } from "../../importProcessing";
+import type { BankValue } from "../../importProcessing";
 
 export function BankValueCellRenderer(
   props: CustomCellRendererProps<unknown, BankValue, unknown>,

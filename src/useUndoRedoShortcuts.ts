@@ -140,6 +140,7 @@ function getIsMacKeyboard(): boolean {
   // Heuristic based on:
   // https://stackoverflow.com/questions/19877924 (older)
   // https://www.chromium.org/updates/ua-reduction/#reduced-navigatorplatform-values-for-all-versions (more recent)
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- No widely supported replacement yet.
   const platform = navigator.platform.toLowerCase();
   return (
     platform.includes("mac") ||

@@ -41,8 +41,6 @@ export function Dialog(props: Props): JSX.Element {
     <dialog
       ref={underlyingDialogRef}
       className="mx-auto mt-4 w-lg max-w-[100%] rounded-md bg-section-bg p-3 backdrop:bg-stone-950/50 backdrop:backdrop-blur"
-      // Relatively new property, seems like React and/or eslint-plugin-react don't have it yet.
-      // eslint-disable-next-line react/no-unknown-property
       closedby="any"
     >
       <div className="flex justify-between">

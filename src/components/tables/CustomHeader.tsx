@@ -1,6 +1,6 @@
 import type { Column, SortDirection } from "ag-grid-community";
-import { type CustomHeaderProps } from "ag-grid-react";
-import { useCallback, useSyncExternalStore } from "react";
+import type { CustomHeaderProps } from "ag-grid-react";
+import { useCallback, useSyncExternalStore, type JSX } from "react";
 
 import { Select, type Props as SelectProps } from "../inputs/Select";
 

@@ -88,15 +88,13 @@ function YNABArea(): React.JSX.Element {
             </h2>
           </div>
           <div className="flex-1">
-            {visibleYNABTransactions && (
-              <YNABTable
-                data={visibleYNABTransactions}
-                toggleExcluded={(index) =>
-                  dispatch(toggleTransactionExclusion({ side: "ynab", index }))
-                }
-                heightMode="fillContainer"
-              />
-            )}
+            <YNABTable
+              data={visibleYNABTransactions}
+              toggleExcluded={(index) =>
+                dispatch(toggleTransactionExclusion({ side: "ynab", index }))
+              }
+              heightMode="fillContainer"
+            />
           </div>
         </div>
       ) : (
@@ -152,17 +150,15 @@ function BankArea(): React.JSX.Element {
             </h2>
           </div>
           <div className="flex-1">
-            {visibleBankTransactions && (
-              <BankTable
-                transactions={visibleBankTransactions}
-                toggleExcluded={(index) =>
-                  dispatch(toggleTransactionExclusion({ side: "bank", index }))
-                }
-                columnSpecs={bankImport.columnSpecs}
-                hideColumnTypeControls
-                heightMode="fillContainer"
-              />
-            )}
+            <BankTable
+              transactions={visibleBankTransactions}
+              toggleExcluded={(index) =>
+                dispatch(toggleTransactionExclusion({ side: "bank", index }))
+              }
+              columnSpecs={bankImport.columnSpecs}
+              hideColumnTypeControls
+              heightMode="fillContainer"
+            />
           </div>
         </div>
       ) : (
